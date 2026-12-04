@@ -1,0 +1,10 @@
+name: call-f
+on: workflow_dispatch
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  call:
+    uses: ./.github/workflows/release.yml
+    with:
+      file: probe/req4.txt
