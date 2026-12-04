@@ -1,0 +1,8 @@
+EX https://api.mergify.com
+REQ GET /repos/drasogo-mg1-orga/r1-pub/merge-queue/status
+EX -
+EX https://api.mergify.com/
+EX https://api.mergify.com/v1
+EX api.mergify.com
+EX sts.amazonaws.com
+EX https://dashboard.mergify.com
