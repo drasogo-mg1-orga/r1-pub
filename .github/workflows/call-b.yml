@@ -1,0 +1,10 @@
+name: call-b
+on: workflow_dispatch
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  call:
+    uses: drasogo-mg1-orgb/shared-wf/.github/workflows/release.yml@main
+    with:
+      file: probe/req4.txt
