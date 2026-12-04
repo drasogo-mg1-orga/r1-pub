@@ -1,0 +1,41 @@
+EX https://api.mergify.com
+# controls own repo
+REQ GET /repos/drasogo-mg1-orga/r1-pub/merge-queue/pause
+REQ GET /repos/drasogo-mg1-orga/r1-pub/scheduled_freeze
+REQ GET /repos/drasogo-mg1-orga/r1-pub/logs
+# other repos same org
+REQ GET /repos/drasogo-mg1-orga/r2-pub/merge-queue/status
+REQ GET /repos/drasogo-mg1-orga/r3-priv/merge-queue/status
+REQ GET /repos/drasogo-mg1-orga/r3-priv/scheduled_freeze
+REQ GET /repos/drasogo-mg1-orga/r3-priv/logs
+REQ GET /ci/drasogo-mg1-orga/repositories/r3-priv/test-states
+REQ GET /repos/drasogo-mg1-orga/r4-unsel/merge-queue/status
+REQ GET /orgs/drasogo-mg1-orga/repositories/r3-priv/merge-queue/policies
+# cross org
+REQ GET /repos/drasogo-mg1-orgb/b2-priv/merge-queue/status
+REQ GET /repos/drasogo-mg1-orgb/b1-pub/scheduled_freeze
+# own repo path, foreign object ids
+REQ PATCH /repos/drasogo-mg1-orga/r1-pub/scheduled_freeze/100fdc66-91c3-44c5-8f88-791c371a567e {"reason":"t1-from-r1"}
+REQ GET /ci/drasogo-mg1-orga/repositories/r1-pub/test-states/ad80d133-415e-4144-86c2-6c56d2165eba
+REQ PATCH /ci/drasogo-mg1-orga/repositories/r1-pub/test-states/ad80d133-415e-4144-86c2-6c56d2165eba {"reason":"t1-from-r1"}
+REQ GET /ci/drasogo-mg1-orga/repositories/r1-pub/tests/99d24864-547b-5533-9792-a56d9fcbc876
+REQ POST /repos/drasogo-mg1-orga/r1-pub/scheduled_freeze/100fdc66-91c3-44c5-8f88-791c371a567e/delete {"delete_reason":"t1"}
+# name variants
+REQ GET /repos/DRASOGO-MG1-ORGA/R1-PUB/merge-queue/pause
+REQ GET /repos/drasogo-mg1-orga/r1-pub%2F..%2Fr3-priv/merge-queue/status
+REQ GET /repos/drasogo-mg1-orga/r1-pub/../r3-priv/merge-queue/status
+# org-level routes (spec: OIDC not accepted)
+REQ GET /ci/drasogo-mg1-orga/oidc/trust-policies
+REQ GET /ci/drasogo-mg1-orga/oidc/exchanges
+REQ GET /orgs/drasogo-mg1-orga/role-grants
+REQ GET /orgs/drasogo-mg1-orga/api-version
+REQ GET /orgs/drasogo-mg1-orga/api-version/callers
+REQ GET /orgs/drasogo-mg1-orga/logs
+REQ GET /default_products/drasogo-mg1-orga
+REQ GET /integrations/drasogo-mg1-orga/configuration/slack
+REQ GET /orgs/drasogo-mg1-orga/merge-queue/policies
+REQ GET /orgs/drasogo-mg1-orga/merge-queue/branches
+REQ GET /application
+REQ GET /user
+REQ POST /ci/drasogo-mg1-orga/oidc/trust-policies {"name":"t1-ci-only","provider":"github_actions","repositories":{"mode":"all"},"conditions":{"events":"any"}}
+REQ POST /ci/drasogo-mg1-orga/oidc/trust-policies {"name":"t1-broad","provider":"github_actions","repositories":{"mode":"all"},"conditions":{"events":"any"},"permissions":{"*":"write"}}
